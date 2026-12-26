@@ -233,20 +233,21 @@ class DatabaseBackend:
 
     def fix_socket_timeouts(self, fd: Any) -> None:
         # Lets do some socket magic
-        s = socket.fromfd(fd, socket.AF_INET, socket.SOCK_STREAM)
-        # Enable sending of keep-alive messages
-        s.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
-        # Time the connection needs to remain idle before start sending
-        # keepalive probes
-        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPIDLE, self.connection_timeout)
-        # Time between individual keepalive probes
-        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPINTVL, 1)
-        # The maximum number of keepalive probes should send before dropping
-        # the connection
-        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPCNT, 3)
-        # To set timeout for an RTO you must set TCP_USER_TIMEOUT timeout
-        # (in milliseconds) for socket.
-        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, self.connection_timeout * 1000)
+        # fromfd() returns a dup: close it, the options stay on the shared socket
+        with socket.fromfd(fd, socket.AF_INET, socket.SOCK_STREAM) as s:
+            # Enable sending of keep-alive messages
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+            # Time the connection needs to remain idle before start sending
+            # keepalive probes
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPIDLE, self.connection_timeout)
+            # Time between individual keepalive probes
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPINTVL, 1)
+            # The maximum number of keepalive probes should send before dropping
+            # the connection
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPCNT, 3)
+            # To set timeout for an RTO you must set TCP_USER_TIMEOUT timeout
+            # (in milliseconds) for socket.
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, self.connection_timeout * 1000)
 
     ####################
     ### Transactions ###

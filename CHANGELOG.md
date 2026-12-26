@@ -8,6 +8,8 @@ releases before v0.2.31 are only in the git history.
 
 ## Unreleased
 
+- PostgreSQL: setting the socket keep-alive options no longer leaves a duplicated socket for the garbage collector on every connection and pool checkout (`ResourceWarning: unclosed socket`)
+
 ## v0.4.1 - 2026-11-23
 
 - PostgreSQL: `password` may be a callable (async too, for the async classes) resolved for every new connection, e.g. an Entra token

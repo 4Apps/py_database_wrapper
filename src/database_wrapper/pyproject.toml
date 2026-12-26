@@ -68,7 +68,7 @@ dev = [
     "build == 1.6.*",
 
     # Formatting
-    "pyrefly == 1.4.*",
+    "pyrefly == 1.5.*",
     "ruff == 0.17.*",
 
     # Type hints
