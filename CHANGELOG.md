@@ -8,6 +8,8 @@ releases before v0.2.31 are only in the git history.
 
 ## Unreleased
 
+## v0.4.2 - 2026-12-26
+
 - PostgreSQL: setting the socket keep-alive options no longer leaves a duplicated socket for the garbage collector on every connection and pool checkout (`ResourceWarning: unclosed socket`)
 
 ## v0.4.1 - 2026-11-23
